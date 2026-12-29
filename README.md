@@ -19,22 +19,27 @@ version.txt                   # release version (semver, bumped per release)
 ```
 
 One folder per manifest environment (`secrets/<env>/secrets-<env>.yaml`).
-Each file is a names-only list:
+Each file declares the component it configures plus a names-only list:
 
 ```yaml
+application: my-api          # component these secrets configure
 secrets:
   - name: APIGEE_TOKEN_CLIENT_SECRET
   - name: REDIS_PASSWORD
 ```
 
+`application` must be identical in every env file — it scopes which
+credential-store entry the deploy resolves.
+
 ## Where the values live
 
 Secret values are loaded through the dashboard's **Seguridad** view into
-Supabase Vault under the key `<NAME>__<ENV>` (env uppercased — e.g.
-`REDIS_PASSWORD__PRO`). The deploy workflow reads them server-side via
-`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` and pipes them straight into
-the Vercel upsert — they are never committed, logged, or returned to the
-browser.
+Supabase Vault under the applicativo key `<APP>__<ENV>` (env-var-normalized
+application name, env uppercased — e.g. `MY_API__PRO`). The value is a
+`{NAME: value}` map holding one entry per declared name. The deploy
+workflow reads it server-side via `SUPABASE_URL` +
+`SUPABASE_SERVICE_ROLE_KEY` and pipes the values straight into the Vercel
+upsert — they are never committed, logged, or returned to the browser.
 
 Environment access is role-gated: `developer` members can load `cert` and
 `pre` values; `pro` requires `technical-lead` or `product-owner`.
