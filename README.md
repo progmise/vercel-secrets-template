@@ -60,14 +60,13 @@ Vercel project this component feeds. `sec-deploy` then:
 - **Never commit secret values** — the declaration files list names only.
   `sec-config.py validate` rejects any `value:`/`key:` entries.
 - Keep the name set identical across all env files (CI enforces parity).
-- On any change, cut a release (`release.yml`) and bump the component's
+- On any change, create the tag + GitHub Release and bump the component's
   `version` in the app-model OAM — its PR validates the tag exists.
 
 ## Flow
 
 Seguridad view → values into the credential store. Separately: PR → `ci.yml`
-(declaration validation) → merge → `release.yml` (tag + GitHub Release —
-version lives in `version.txt`) → `deploy.yml` / orchestrator dispatches per
+(declaration validation) → merge → create the Release/tag in GitHub (no workflow) → `deploy.yml` / orchestrator dispatches per
 `ci_id` → secrets upserted into the target Vercel project.
 
 Registering a secrets component in the app-model OAM looks like:
