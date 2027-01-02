@@ -2,6 +2,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (semver X.Y.Z — creates tag + GitHub Release)'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -12,3 +17,5 @@ jobs:
     name: Release
     uses: progmise/reusable-workflows/.github/workflows/sec-release.yml@v1
     secrets: inherit
+    with:
+      version: ${{ inputs.version }}
