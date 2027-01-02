@@ -75,7 +75,6 @@ Registering a secrets component in the app-model OAM looks like:
   - name: loans-api-secrets
     repo: progmise/loans-api-secrets
     version: "0.1.0"
-    type: secrets               # no docker image — the deployable unit is secrets/
     needs: []                 # env bindings live in this repo's .deploy/cd/{env}/cd.yml
   - name: loans-api
     ...
