@@ -23,11 +23,11 @@ the app it configures.
   credential-store entry) plus a `secrets:` list of `- name: NAME`
   entries (scalar `- NAME` also OK). Names are uppercase env-var keys;
   values NEVER appear here.
-- Releases: dispatch `release.yml` with the semver `version` input —
-  it validates (semver, tag free, monotonic) and creates the tag +
-  GitHub Release; the OAM component `version:` must match.
+- Releases: create the tag + GitHub Release in the repo Releases page
+  (no release workflow — CI runs on PRs only); the OAM component
+  `version:` must match the tag.
 - `.github/workflows/` — thin callers to `progmise/reusable-workflows@v1`
-  (`sec-ci`, `sec-release`, `sec-deploy`). Keep them thin — never inline
+  ((`sec-ci`, `sec-deploy`)). Keep them thin — never inline
   logic.
 
 ## Rules
@@ -40,7 +40,7 @@ the app it configures.
   or `product-owner`).
 - Keep names in sync across every env file — `sec-config.py validate`
   enforces parity (missing/extra names fail the PR).
-- On any change to this repo, cut a release (`release.yml` dispatch, `version` input) and bump the
+- On any change to this repo, create the tag + GitHub Release and bump the
   component's `version` in the app-model OAM — its PR validates the
   tag exists.
 - Deploy fails if a declared name has no stored value for that env — load
