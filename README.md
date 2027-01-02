@@ -14,7 +14,6 @@ secrets/
   cert/secrets-cert.yaml      # declared secret names for 'cert'
   pre/secrets-pre.yaml
   pro/secrets-pro.yaml
-version.txt                   # release version (semver, bumped per release)
 .github/workflows/            # thin callers → reusable-workflows sec-* @v1
 ```
 
